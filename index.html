@@ -1,1065 +1,131 @@
-<!DOCTYPE html>
-<html lang="ru" data-lang="ru">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0xsave — Ali | Cybersecurity, Software &amp; AI</title>
-  <meta name="description" content="Ali (@0xsave) — Cybersecurity, Software Development, Automation Bots &amp; AI Creator. Projects, tools, and direct links." />
-  <meta name="theme-color" content="#0d1117" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0d1117;
-      --bg-subtle: #010409;
-      --card: #161b22;
-      --card-hover: #1c2128;
-      --border: #30363d;
-      --border-muted: #21262d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --dim: #6e7681;
-      --accent: #3fb950;
-      --accent-soft: rgba(63, 185, 80, 0.14);
-      --accent-border: rgba(63, 185, 80, 0.42);
-      --blue: #58a6ff;
-      --amber: #d29922;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
-    body {
-      font-family: var(--sans);
-      background:
-        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(63, 185, 80, 0.08), transparent 65%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Top GitHub-inspired bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(1, 4, 9, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-muted);
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .brand:hover { text-decoration: none; }
-    .brand-slash { color: var(--dim); font-weight: 400; }
-    .brand-repo { color: var(--text); }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(63, 185, 80, 0.65);
-    }
-
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nav-tabs {
-      display: flex; gap: 4px; align-items: center;
-    }
-    .nav-tab {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 6px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-tab:hover { background: var(--card); color: var(--text); text-decoration: none; }
-    @media (max-width: 680px) { .nav-tabs { display: none; } }
-
-    .lang-toggle {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px;
-      font-family: var(--mono);
-      font-size: 11px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 4px 9px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: inherit;
-      transition: background 0.15s, color 0.15s;
-    }
-    .lang-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Main 2-column GitHub profile layout */
-    .shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-      display: grid;
-      grid-template-columns: 296px minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
-    }
-    @media (max-width: 880px) {
-      .shell { grid-template-columns: 1fr; gap: 22px; padding-top: 20px; }
-    }
-
-    /* Left Profile Sidebar */
-    .sidebar {
-      position: sticky;
-      top: 82px;
-    }
-    section[id] { scroll-margin-top: 82px; }
-    @media (max-width: 880px) { .sidebar { position: static; } }
-
-    .profile-head {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    @media (max-width: 880px) {
-      .profile-head { flex-direction: row; align-items: center; gap: 16px; }
-    }
-    .avatar-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 224px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: linear-gradient(145deg, #161b22 0%, #090d13 100%);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.12), 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-    @media (max-width: 880px) { .avatar-wrap { width: 88px; flex-shrink: 0; } }
-    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .avatar-svg { width: 64%; height: 64%; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 12px;
-      width: fit-content;
-    }
-    .status-pulse {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    .profile-name {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-    }
-    .profile-handle {
-      font-family: var(--mono);
-      font-size: 16px;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-    .profile-bio {
-      margin-top: 14px;
-      font-size: 14.5px;
-      color: #c9d1d9;
-      line-height: 1.55;
-    }
-
-    .side-actions {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.12s;
-      text-decoration: none;
-    }
-    .btn:hover { background: var(--card-hover); border-color: #8b949e; text-decoration: none; }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: #238636;
-      border-color: rgba(240, 246, 252, 0.14);
-      color: #fff;
-      font-weight: 600;
-    }
-    .btn-primary:hover { background: #2ea043; border-color: rgba(240, 246, 252, 0.25); }
-    .btn-full { grid-column: 1 / -1; }
-
-    .meta-list {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      word-break: break-word;
-    }
-    .meta-item svg { width: 15px; height: 15px; color: var(--dim); flex-shrink: 0; }
-    .meta-item a { color: var(--text); }
-    .meta-item a:hover { color: var(--blue); }
-
-    /* Right column content */
-    .content { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-
-    .panel {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .panel-head {
-      padding: 10px 16px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .panel-head strong { color: var(--text); font-weight: 500; }
-    .panel-body { padding: 22px 24px; }
-    @media (max-width: 560px) { .panel-body { padding: 18px 16px; } }
-
-    .hero-code-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .readme-title {
-      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
-    .readme-title span { color: var(--accent); }
-    .readme-lead {
-      color: #c9d1d9;
-      font-size: 15px;
-      max-width: 68ch;
-      line-height: 1.68;
-      margin-bottom: 18px;
-    }
-
-    /* Interactive Mini Terminal */
-    .terminal {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      font-family: var(--mono);
-      font-size: 12.5px;
-    }
-    .term-bar {
-      background: #161b22;
-      border-bottom: 1px solid var(--border-muted);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .term-dots { display: flex; gap: 6px; align-items: center; }
-    .term-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #30363d; }
-    .term-dots i:nth-child(1) { background: #ff5f56; }
-    .term-dots i:nth-child(2) { background: #ffbd2e; }
-    .term-dots i:nth-child(3) { background: #27c93f; }
-    .term-cmds { display: flex; gap: 5px; flex-wrap: wrap; }
-    .cmd-chip {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 3px 8px;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .cmd-chip:hover, .cmd-chip.active {
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-    .cmd-chip:focus:not(:focus-visible) { outline: none; }
-    .term-out {
-      padding: 14px 16px;
-      min-height: 118px;
-      color: #c9d1d9;
-      white-space: pre-wrap;
-      line-height: 1.65;
-    }
-    .term-out .prompt { color: var(--accent); }
-    .term-out .key { color: var(--blue); }
-    .term-out .dim { color: var(--dim); }
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-top: 1px solid var(--border-muted);
-      background: #080b10;
-    }
-    .term-input-row span { color: var(--accent); flex-shrink: 0; }
-    .term-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 12.5px;
-    }
-
-    /* Section Headings */
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .sec-title {
-      font-size: 16px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sec-sub {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Pinned Repos Grid */
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    @media (max-width: 660px) { .repo-grid { grid-template-columns: 1fr; } }
-    .repo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.16s, background 0.16s, transform 0.16s;
-    }
-    .repo-card:hover {
-      border-color: #6e7681;
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-    .repo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .repo-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--blue);
-    }
-    .repo-badge {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .repo-badge.live { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
-    .repo-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .repo-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--dim);
-    }
-    .lang-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-    }
-    .lang-dot i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-    /* Pillars */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
-    .pillar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
-    }
-    .pillar-idx {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .pillar h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-    .pillar p { font-size: 13px; color: var(--muted); line-height: 1.55; }
-
-    /* Stack chips */
-    .stack-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: #c9d1d9;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-    }
-    .pill.hi {
-      border-color: var(--accent-border);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Real Build Log */
-    .log-list { display: flex; flex-direction: column; }
-    .log-row {
-      display: grid;
-      grid-template-columns: 88px 1fr;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-muted);
-      font-size: 13px;
-    }
-    .log-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .log-row:first-child { padding-top: 0; }
-    .log-date {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .log-text strong { color: var(--text); font-weight: 500; }
-    .log-text span { color: var(--muted); display: block; font-size: 12.5px; margin-top: 2px; }
-
-    /* Contact / CTA box */
-    .cta-box {
-      background: linear-gradient(135deg, rgba(63, 185, 80, 0.08), rgba(22, 27, 34, 0.95) 55%);
-      border: 1px solid var(--accent-border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .cta-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-    .cta-box p { font-size: 13.5px; color: var(--muted); max-width: 52ch; }
-    .cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    footer {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 44px;
-      border-top: 1px solid var(--border-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--dim);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(18px);
-      background: #238636;
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 9px 16px;
-      border-radius: 8px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 90;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Bilingual toggle helpers */
-    [data-lang="ru"] .en { display: none !important; }
-    [data-lang="en"] .ru { display: none !important; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xSave — Ali / Software Engineer</title>
+<meta name="description" content="Ali — Python, media engineering and network diagnostics. Open-source tools, interactive demos and contact links.">
+<meta name="theme-color" content="#0a1012">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0a1012;--paper:#eef3ed;--mint:#8bffc6;--grey:#a2b3b1;--rule:#283739;color-scheme:dark;font:16px/1.5 Arial,sans-serif}
+body{margin:0;background:var(--ink);color:var(--paper)}
+main,header,footer{width:min(1200px,90%);margin:auto}
+header,nav,.row,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{height:88px;border-bottom:1px solid var(--rule)}
+a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit}
+a:hover,button:hover,output,.mint{color:var(--mint)}
+.logo{font:bold 26px monospace;letter-spacing:-1.6px}
+nav,header button{font-size:15px}
+header button{border:1px solid #526060;border-radius:20px;padding:5px 14px}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:clamp(540px,72vh,770px)}
+figure{margin:0;position:relative;background:radial-gradient(ellipse,#11312d66,transparent 70%)}
+canvas{width:100%;aspect-ratio:1;display:block;cursor:grab;touch-action:pan-y}
+figure button{position:absolute;bottom:7%;right:3%;border-radius:50%;border:1px solid #435755;width:42px;height:42px;line-height:1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(80px,11vw,160px);letter-spacing:-.086em;line-height:1;margin:18px 0 24px}
+h2{font-size:clamp(36px,4vw,60px);letter-spacing:-.055em;line-height:1.04}
+h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.04em}
+p{color:var(--grey);max-width:49ch}
+.intro{font-size:clamp(19px,1.7vw,24px);max-width:35ch;color:#c3cecb}
+small,code,.mono,input,pre,output{font-family:Consolas,'Courier New',monospace}
+small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.actions{justify-content:flex-start;margin-top:35px;flex-wrap:wrap}
+.cta{background:var(--mint);color:var(--ink);font-weight:bold;padding:14px 22px;border-radius:30px}
+.cta:hover{color:var(--ink);background:white}
+section:not(.hero){border-top:1px solid var(--rule);padding:62px 0}
+#projects h2{margin-bottom:36px}
+.project{display:grid;grid-template-columns:1.2fr 1.25fr auto;align-items:center;gap:36px;padding:33px 0;border-top:1px solid var(--rule)}
+.project:hover h3{color:var(--mint)}
+.project code{display:block;color:var(--grey);margin-top:5px}
+.arrow{font-size:32px;color:var(--mint)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.split h2{margin:16px 0 24px}
+.panel{padding:30px;border:1px solid #354746;border-radius:18px;background:#101b1e}
+input{accent-color:var(--mint);width:100%;margin:12px 0 27px}
+output{font-size:clamp(22px,2.6vw,36px);font-weight:bold}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#c4dfd6;min-height:86px}
+form{display:flex;gap:10px;color:var(--mint)}
+form input{background:none;color:inherit;border:0;margin:0;font-size:16px}
+.shortcuts{display:flex;flex-wrap:wrap;gap:12px;font:14px monospace;color:#96bbb0;margin-top:23px}
+footer{padding:30px 0 60px;border-top:1px solid var(--rule);flex-wrap:wrap}
+html[lang=ru] .en,html[lang=en] .ru{display:none}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;padding:48px 0 0}
+figure{width:min(100%,440px);margin:auto}
+header{height:70px;gap:10px}
+nav{gap:15px;font-size:14px}
+nav a:nth-child(2){display:none}
+.logo{font-size:21px}
+.project,.split{grid-template-columns:1fr;gap:20px}
+.project{position:relative;padding:26px 0}
+.project h3{padding-right:34px}
+.arrow{position:absolute;right:0;top:20px}
+section:not(.hero){padding:40px 0}
+.panel{padding:20px}
+.actions{gap:18px;margin-top:24px}
+small{font-size:12px}
+footer{gap:16px}
+}
+</style>
 </head>
-<body>
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot"></span>
-        <span>0xsave</span>
-        <span class="brand-slash">/</span>
-        <span class="brand-repo">README.md</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-tabs">
-          <a class="nav-tab" href="#projects"><span class="ru">Проекты</span><span class="en">Projects</span></a>
-          <a class="nav-tab" href="#focus"><span class="ru">Чем занимаюсь</span><span class="en">Focus</span></a>
-          <a class="nav-tab" href="#log"><span class="ru">Лог</span><span class="en">Build Log</span></a>
-          <a class="nav-tab" href="#contact"><span class="ru">Связь</span><span class="en">Contact</span></a>
-        </nav>
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button class="lang-btn active" data-setlang="ru">RU</button>
-          <button class="lang-btn" data-setlang="en">EN</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="shell" id="top">
-    <!-- LEFT SIDEBAR (GitHub style) -->
-    <aside class="sidebar">
-      <div class="profile-head">
-        <div class="avatar-wrap">
-          <!-- Чтобы поставить своё фото: положи avatar.jpg рядом и укажи avatarFile: "avatar.jpg" в CONFIG -->
-          <img id="avatarImg" alt="Ali (@0xsave)" onload="this.style.display='block';document.getElementById('avatarSvg').style.display='none';" onerror="this.style.display='none';" />
-          <svg id="avatarSvg" class="avatar-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="0xsave monogram">
-            <rect x="10" y="10" width="100" height="100" rx="24" stroke="#3fb950" stroke-opacity="0.45" stroke-width="2" />
-            <rect x="20" y="20" width="80" height="80" rx="18" fill="#3fb950" fill-opacity="0.06" stroke="#30363d" stroke-width="1.5" />
-            <text x="60" y="71" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="38" font-weight="600">0x</text>
-            <circle cx="94" cy="26" r="5" fill="#3fb950" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="profile-name">Ali</h1>
-          <div class="profile-handle">@0xsave</div>
-          <div class="status-pill">
-            <span class="status-pulse"></span>
-            <span class="ru">Жребий брошен · строю в открытую</span>
-            <span class="en">Building in public · open to collabs</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="profile-bio ru">
-        Инженер, разработчик и AI-креатор. Собираю Telegram-ботов, инструменты безопасности и OSINT, автоматизацию и 2D AI-контент.
-      </p>
-      <p class="profile-bio en">
-        IT engineer, software developer &amp; AI creator. Building Telegram bots, defensive security/OSINT tooling, automation pipelines &amp; AI visuals.
-      </p>
-
-      <div class="side-actions">
-        <a class="btn btn-primary" href="https://www.instagram.com/0xsave/" target="_blank" rel="noopener">Instagram</a>
-        <button class="btn" id="btnCopyHandle">@0xsave</button>
-        <a class="btn btn-full" id="btnTelegram" href="https://t.me/OxSave_BOT" target="_blank" rel="noopener">
-          <span class="ru">Telegram · @OxSave_BOT</span>
-          <span class="en">Telegram · @OxSave_BOT</span>
-        </a>
-      </div>
-
-      <div class="meta-list">
-        <div class="meta-item">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span id="githubSlot">GitHub · <span class="ru">ссылка добавится в CONFIG</span><span class="en">set in CONFIG</span></span>
-        </div>
-        <div class="meta-item">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1ZM5.75 7.5a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0Z"/></svg>
-          <a href="https://www.threads.net/@0xsave" target="_blank" rel="noopener">threads.net/@0xsave</a>
-        </div>
-        <div class="meta-item">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 2A1.5 1.5 0 0 0 2 3.5v9A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 12.5 2h-9ZM6 5.5l5 2.5-5 2.5v-5Z"/></svg>
-          <a href="https://www.instagram.com/ai.creator.root/" target="_blank" rel="noopener">@ai.creator.root · AI Reels</a>
-        </div>
-        <div class="meta-item">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5c0 4.1 5.5 10.5 5.5 10.5s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 7.75a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5Z"/></svg>
-          <span>Russia · UTC+3</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- RIGHT COLUMN -->
-    <div class="content">
-      <!-- README HERO -->
-      <section class="panel">
-        <div class="panel-head">
-          <span><strong>0xsave</strong> / README.md</span>
-          <span style="color:var(--accent);">● active</span>
-        </div>
-        <div class="panel-body">
-          <div class="hero-code-tag">$ whoami → ali / @0xsave</div>
-          <h2 class="readme-title ru">Код. <span>Безопасность.</span> AI-автоматизация.</h2>
-          <h2 class="readme-title en">Code. <span>Security.</span> AI Automation.</h2>
-          <p class="readme-lead ru">
-            Привет, я Али. Этот сайт — мой живой хаб вместо сухой шапки профиля: здесь собраны реальные инструменты, боты и контент-пайплайны, которые я строю сам. Без воды и выдуманных цифр — только рабочий код, исследования по кибербезопасности и прикладной ИИ.
-          </p>
-          <p class="readme-lead en">
-            Hey, I'm Ali. This page is my live engineering hub: real bots, defensive security &amp; OSINT utilities, and automated AI media pipelines I actually build and ship. No hype, no fake metrics — just working systems and experiments.
-          </p>
-
-          <!-- Interactive Mini Terminal -->
-          <div class="terminal">
-            <div class="term-bar">
-              <div class="term-dots"><i></i><i></i><i></i></div>
-              <div class="term-cmds" id="termButtons">
-                <button class="cmd-chip active" data-cmd="whoami">whoami</button>
-                <button class="cmd-chip" data-cmd="focus">focus</button>
-                <button class="cmd-chip" data-cmd="stack">stack</button>
-                <button class="cmd-chip" data-cmd="contact">contact</button>
-              </div>
-            </div>
-            <div class="term-out" id="termOut"></div>
-            <form class="term-input-row" id="termForm" autocomplete="off">
-              <span>0xsave@hub:~$</span>
-              <input class="term-input" id="termInput" type="text" placeholder="help | whoami | projects | stack | contact | clear" aria-label="Terminal command" />
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- PINNED REPOSITORIES -->
-      <section id="projects">
-        <div class="sec-head">
-          <h2 class="sec-title">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--muted)"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
-            <span class="ru">Закреплённые проекты</span>
-            <span class="en">Pinned Projects</span>
-          </h2>
-          <span class="sec-sub"><span class="ru">реальные системы из работы</span><span class="en">real systems built &amp; shipped</span></span>
-        </div>
-
-        <div class="repo-grid">
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/media-pipeline-engine" target="_blank" rel="noopener">media-pipeline-engine</a>
-                <span class="repo-badge live">CI PASSING</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Модульный Python-движок обработки медиа (из oxsave-bot + viral-command): нормализация ссылок и /share/, расчёт битрейта под лимит, FFmpeg 9:16 + −14 LUFS, QC-пороги, failover прокси и heartbeat.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Modular Python media engine (from oxsave-bot + viral-command): URL &amp; /share/ normalization, bitrate budgeting, FFmpeg 9:16 + −14 LUFS, QC gates, proxy failover &amp; heartbeat watchdog.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#3572A5;"></i>Python</span>
-              <span>FFmpeg · pytest · Docker</span>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/net-diagnostics-lab" target="_blank" rel="noopener">net-diagnostics-lab</a>
-                <span class="repo-badge live">SECURITY</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Defensive CLI-инструмент для сетевой диагностики и ИБ: проверка DNS, TCP-латентности, срока и издателя TLS-сертификатов, health-check прокси и аудит HTTP security-заголовков.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Strictly defensive CLI toolkit for networking &amp; security checks: DNS resolution, TCP latency, TLS certificate expiry, proxy health probes &amp; HTTP security header audits.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#3fb950;"></i>Python</span>
-              <span>DNS · TLS · SOCKS5 · CI</span>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/yt-trend-analytics" target="_blank" rel="noopener">yt-trend-analytics</a>
-                <span class="repo-badge live">DATA / API</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Пайплайн аналитики и поиска аномалий YouTube Data API v2: парсинг ISO-8601 длительности, скорость просмотров (views/hour), outlier-коэффициент и антиспам-фильтрация.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Quota-aware YouTube Data API v2 analytics &amp; outlier radar: ISO-8601 duration parsing, views/hour velocity, subscriber-ratio scoring &amp; spam filtering.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#3572A5;"></i>Python</span>
-              <span>API v2 · pytest · JSON</span>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/0-x-save" target="_blank" rel="noopener">0-x-save</a>
-                <span class="repo-badge">FULL-STACK</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Веб-приложение, Telegram Mini App и админ-панель с метриками, управлением доступами и REST-адаптером на Python.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Full-stack Python web app, Telegram Mini App &amp; admin dashboard with metrics, access control &amp; REST adapter architecture.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#3572A5;"></i>Python</span>
-              <span>Mini App · Dashboard</span>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/BOT" target="_blank" rel="noopener">BOT</a>
-                <span class="repo-badge">NEXT.JS</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Веб-интерфейс и Node.js/SQLite бот-сервис на Next.js, TypeScript и pnpm с компонентной архитектурой.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Next.js + TypeScript web interface paired with a Node.js/SQLite bot backend and modular UI components.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#f1e05a;"></i>TypeScript</span>
-              <span>Next.js · Node · SQLite</span>
-            </div>
-          </article>
-
-          <article class="repo-card">
-            <div>
-              <div class="repo-top">
-                <a class="repo-name" href="https://github.com/0xSave-1/0xSave-1" target="_blank" rel="noopener">argus-osint / labs</a>
-                <span class="repo-badge">IG FEATURE</span>
-              </div>
-              <p class="repo-desc ru" style="margin-top:8px;">
-                Практические разборы OSINT-инструментов, цифровой гигиены и 2D AI-пайплайнов из ленты @0xsave и @ai.creator.root.
-              </p>
-              <p class="repo-desc en" style="margin-top:8px;">
-                Defensive OSINT demos, digital hygiene guides &amp; code-driven 2D AI pipelines featured on @0xsave and @ai.creator.root.
-              </p>
-            </div>
-            <div class="repo-foot">
-              <span class="lang-dot"><i style="background:#e34c26;"></i>Research</span>
-              <span>OSINT · HTML/SVG · AI</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- FOCUS / WHAT I DO -->
-      <section id="focus">
-        <div class="sec-head">
-          <h2 class="sec-title">
-            <span class="ru">Чем я занимаюсь</span>
-            <span class="en">What I Build</span>
-          </h2>
-        </div>
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-idx">01 // DEVELOPMENT</div>
-            <h3 class="ru">Боты и автоматизация</h3>
-            <h3 class="en">Bots &amp; Automation</h3>
-            <p class="ru">Telegram-боты, serverless-бэкенды, парсеры, автообработка медиа и скрипты, которые экономят часы ручной работы.</p>
-            <p class="en">Telegram bots, serverless backends, media pipelines and pragmatic scripts that replace repetitive manual workflows.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-idx">02 // SECURITY</div>
-            <h3 class="ru">Кибербезопасность и OSINT</h3>
-            <h3 class="en">Cybersecurity &amp; OSINT</h3>
-            <p class="ru">Практические разборы инструментов, сетевая диагностика, приватность, прокси-архитектура и цифровая гигиена.</p>
-            <p class="en">Hands-on tooling breakdowns, networking diagnostics, privacy hygiene, proxy routing &amp; defensive OSINT research.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-idx">03 // AI STUDIO</div>
-            <h3 class="ru">AI-контент и пайплайны</h3>
-            <h3 class="en">AI Content &amp; Pipelines</h3>
-            <p class="ru">От идеи и сценария до озвучки, 2D-анимации, монтажа и аналитики. Веду @ai.creator.root и строю личный бренд @0xsave.</p>
-            <p class="en">From scripts to voiceovers, 2D scenes, rendering &amp; analytics. Running @ai.creator.root and growing @0xsave.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- STACK -->
-      <section class="panel">
-        <div class="panel-head">
-          <span><strong>stack.json</strong></span>
-          <span>tools &amp; daily drivers</span>
-        </div>
-        <div class="panel-body">
-          <div class="stack-row">
-            <span class="pill hi">Python</span>
-            <span class="pill hi">Telethon</span>
-            <span class="pill hi">Cybersecurity / OSINT</span>
-            <span class="pill hi">AI Workflows</span>
-            <span class="pill">JavaScript / Node.js</span>
-            <span class="pill">HTML5 / CSS3 / SVG</span>
-            <span class="pill">FFmpeg</span>
-            <span class="pill">Whisper</span>
-            <span class="pill">Playwright</span>
-            <span class="pill">Vercel Serverless</span>
-            <span class="pill">Redis</span>
-            <span class="pill">Linux &amp; SysAdmin</span>
-            <span class="pill">Git</span>
-            <span class="pill">REST &amp; Webhooks</span>
-            <span class="pill">yt-dlp</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- HONEST BUILD LOG -->
-      <section class="panel" id="log">
-        <div class="panel-head">
-          <span><strong>build.log</strong></span>
-          <span class="ru">реальные этапы (без фейковых графиков)</span>
-          <span class="en">real milestones (no fake commit graphs)</span>
-        </div>
-        <div class="panel-body">
-          <div class="log-list">
-            <div class="log-row">
-              <div class="log-date">2027-01</div>
-              <div class="log-text">
-                <strong class="ru">Запуск хаба @0xsave и редизайн личного бренда</strong>
-                <strong class="en">Launched @0xsave personal engineering hub</strong>
-                <span class="ru">Фикс Instagram /share/ редиректов и heartbeat-защиты в @OxSave_BOT, переход к открытому портфолио.</span>
-                <span class="en">Shipped Instagram /share/ redirect resolver &amp; heartbeat watchdog in @OxSave_BOT, launched public hub.</span>
-              </div>
-            </div>
-            <div class="log-row">
-              <div class="log-date">2026-12</div>
-              <div class="log-text">
-                <strong class="ru">Serverless-инфраструктура, 2D-студия и YouTube-аналитика</strong>
-                <strong class="en">Serverless infra, 2D studio &amp; YouTube Analytics suite</strong>
-                <span class="ru">Развернуты боты на Vercel + Redis, собрана система автоматического QC и радар трендов на YouTube API v2.</span>
-                <span class="en">Deployed Vercel + Redis webhooks, automated video QC pipeline and YouTube API v2 trend radar.</span>
-              </div>
-            </div>
-            <div class="log-row">
-              <div class="log-date">2026-11</div>
-              <div class="log-text">
-                <strong class="ru">Автоматизация видеопродакшна и 3-этапный протокол</strong>
-                <strong class="en">Automated video engine &amp; 3-pass QC protocol</strong>
-                <span class="ru">Выпущено 100+ смонтированных роликов, внедрён стандарт Ambient Blur 9:16 и мастеринг аудио.</span>
-                <span class="en">Shipped 100+ automated renders with 9:16 Ambient Blur framing and loudness mastering.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT CTA -->
-      <section class="cta-box" id="contact">
-        <div>
-          <h3 class="ru">Есть задача, идея или коллаба?</h3>
-          <h3 class="en">Got a project, idea or collab?</h3>
-          <p class="ru">Пиши в Direct <strong>@0xsave</strong> или запускай бота — отвечу лично. Интересны задачи по ботам, автоматизации, кибербезопасности и AI-продакшну.</p>
-          <p class="en">DM <strong>@0xsave</strong> on Instagram or launch the bot. Open to bots, automation, security tooling &amp; AI production collabs.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://www.instagram.com/0xsave/" target="_blank" rel="noopener">
-            <span class="ru">Написать в IG</span>
-            <span class="en">DM on IG</span>
-          </a>
-          <a class="btn" href="https://t.me/OxSave_BOT" target="_blank" rel="noopener">Telegram</a>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <span>© 2027 0xsave · Ali</span>
-    <span><span class="ru">Сделано без шаблонов · 0xsave-1.github.io</span><span class="en">Built clean · 0xsave-1.github.io</span></span>
-  </footer>
-
-  <div class="toast" id="toast">Скопировано: @0xsave</div>
-
-  <script>
-    // === ЕДИНАЯ ТОЧКА НАСТРОЙКИ — впиши сюда свой настоящий GitHub ===
-    const CONFIG = {
-      githubUrl: "https://github.com/0xSave-1",
-      githubHandle: "0xSave-1",
-      avatarFile: "",      // например: "avatar.jpg" (если положишь фото рядом)
-      instagramHandle: "@0xsave",
-      telegramUrl: "https://t.me/OxSave_BOT",
-    };
-
-    if (CONFIG.avatarFile) {
-      document.getElementById("avatarImg").src = CONFIG.avatarFile;
-    }
-
-    if (CONFIG.githubUrl) {
-      const label = CONFIG.githubHandle ? `github.com/${CONFIG.githubHandle}` : CONFIG.githubUrl.replace(/^https?:\/\//, "");
-      document.getElementById("githubSlot").innerHTML = `<a href="${CONFIG.githubUrl}" target="_blank" rel="noopener">${label}</a>`;
-    }
-
-    // --- Language switch ---
-    const htmlEl = document.documentElement;
-    function setLang(lang) {
-      htmlEl.setAttribute("data-lang", lang);
-      htmlEl.setAttribute("lang", lang);
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.setlang === lang));
-      renderCmd(currentCmd);
-    }
-    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setlang)));
-
-    // --- Copy handle toast ---
-    const toast = document.getElementById("toast");
-    document.getElementById("btnCopyHandle").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(CONFIG.instagramHandle); } catch (_) {}
-      const lang = htmlEl.getAttribute("data-lang");
-      toast.textContent = lang === "ru" ? `Скопировано: ${CONFIG.instagramHandle}` : `Copied: ${CONFIG.instagramHandle}`;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1800);
-    });
-
-    // --- Mini interactive terminal ---
-    const termOut = document.getElementById("termOut");
-    const termInput = document.getElementById("termInput");
-    let currentCmd = "whoami";
-
-    const COMMANDS = {
-      ru: {
-        whoami: `<span class="prompt">$ whoami</span>\n<span class="key">user:</span>      Ali (@0xsave)\n<span class="key">role:</span>      IT Engineer · Software Dev · Cybersecurity · AI Creator\n<span class="key">motto:</span>     Code. Security. Automation.\n<span class="key">channels:</span>  @0xsave (Cyber/Dev) · @ai.creator.root (AI Reels)`,
-        focus: `<span class="prompt">$ cat focus.txt</span>\n[1] Telegram-боты, webhooks и serverless-архитектура\n[2] Кибербезопасность, OSINT, сети и цифровая гигиена\n[3] AI-продакшн: автоматизация видео, 2D-движки и аналитика`,
-        stack: `<span class="prompt">$ ls ./stack</span>\nPython  Telethon  Node.js  FFmpeg  Whisper  Playwright\nVercel  Redis  Linux  Git  yt-dlp  OSINT  REST/Webhooks`,
-        projects: `<span class="prompt">$ ls ./pinned</span>\n• media-pipeline-engine [CI OK]    Python · FFmpeg · Docker · pytest\n• net-diagnostics-lab   [SECURITY] DNS · TLS · SOCKS5 · headers\n• yt-trend-analytics    [DATA/API] YouTube API v2 · outlier radar\n• 0-x-save              [APP]      Python web + Mini App + admin\n• BOT                   [NEXT.JS]  Next.js + TS + SQLite bot`,
-        contact: `<span class="prompt">$ cat contact.md</span>\n<span class="key">Instagram:</span> https://instagram.com/0xsave\n<span class="key">Threads:</span>   https://threads.net/@0xsave\n<span class="key">Telegram:</span>  https://t.me/OxSave_BOT\n<span class="key">GitHub:</span>    ${CONFIG.githubUrl || "(укажи в CONFIG.githubUrl)"}`,
-        help: `<span class="prompt">$ help</span>\nКоманды: whoami, focus, stack, projects, contact, clear`,
-      },
-      en: {
-        whoami: `<span class="prompt">$ whoami</span>\n<span class="key">user:</span>      Ali (@0xsave)\n<span class="key">role:</span>      IT Engineer · Software Dev · Cybersecurity · AI Creator\n<span class="key">motto:</span>     Code. Security. Automation.\n<span class="key">channels:</span>  @0xsave (Cyber/Dev) · @ai.creator.root (AI Reels)`,
-        focus: `<span class="prompt">$ cat focus.txt</span>\n[1] Telegram bots, webhooks &amp; serverless backends\n[2] Defensive cybersecurity, OSINT, networking &amp; privacy\n[3] AI production: automated video pipelines, 2D engines &amp; analytics`,
-        stack: `<span class="prompt">$ ls ./stack</span>\nPython  Telethon  Node.js  FFmpeg  Whisper  Playwright\nVercel  Redis  Linux  Git  yt-dlp  OSINT  REST/Webhooks`,
-        projects: `<span class="prompt">$ ls ./pinned</span>\n• media-pipeline-engine [CI OK]    Python · FFmpeg · Docker · pytest\n• net-diagnostics-lab   [SECURITY] DNS · TLS · SOCKS5 · headers\n• yt-trend-analytics    [DATA/API] YouTube API v2 · outlier radar\n• 0-x-save              [APP]      Python web + Mini App + admin\n• BOT                   [NEXT.JS]  Next.js + TS + SQLite bot`,
-        contact: `<span class="prompt">$ cat contact.md</span>\n<span class="key">Instagram:</span> https://instagram.com/0xsave\n<span class="key">Threads:</span>   https://threads.net/@0xsave\n<span class="key">Telegram:</span>  https://t.me/OxSave_BOT\n<span class="key">GitHub:</span>    ${CONFIG.githubUrl || "(set CONFIG.githubUrl)"}`,
-        help: `<span class="prompt">$ help</span>\nCommands: whoami, focus, stack, projects, contact, clear`,
-      },
-    };
-
-    function renderCmd(cmd) {
-      const lang = htmlEl.getAttribute("data-lang") || "ru";
-      const c = (cmd || "whoami").trim().toLowerCase();
-      if (c === "clear") {
-        termOut.innerHTML = `<span class="dim">${lang === "ru" ? "Очищено. Введи help." : "Cleared. Type help."}</span>`;
-        return;
-      }
-      currentCmd = COMMANDS[lang][c] ? c : "help";
-      termOut.innerHTML = COMMANDS[lang][currentCmd];
-      document.querySelectorAll(".cmd-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.cmd === currentCmd));
-    }
-
-    document.querySelectorAll(".cmd-chip").forEach(ch => ch.addEventListener("click", () => renderCmd(ch.dataset.cmd)));
-    document.getElementById("termForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const val = termInput.value.trim();
-      termInput.value = "";
-      if (val) renderCmd(val);
-    });
-    renderCmd("whoami");
-  </script>
-</body>
-</html>
+<body id="top">
+<header>
+<a class="logo" href="#top"><span class="mint">0x</span>Save</a>
+<nav><a href="#projects">Projects</a><a href="#focus">Demo</a><a href="#contact">Contact</a></nav>
+<button id="lang" aria-label="Switch language">EN</button>
+</header>
+<main>
+<section class="hero">
+<div>
+<small>Ali　/　Software engineer</small>
+<h1>0xSave<span class="mint">.</span></h1>
+<p class="intro ru">Я Али. Пишу на Python инструменты для монтажа видео, диагностики сетей и анализа трендов.</p>
+<p class="intro en">I’m Ali. I build Python tools for video processing, network diagnostics and trend analysis.</p>
+<div class="actions"><a class="cta" href="#projects"><span class="ru">Мои проекты</span><span class="en">My projects</span> ↓</a><a href="https://github.com/0xSave-1">GitHub ↗</a></div>
+</div>
+<figure><canvas id="knot" aria-hidden="true"></canvas><button id="pause" aria-label="Pause animation">Ⅱ</button></figure>
+</section>
+<section id="projects">
+<h2><span class="ru">Избранные проекты</span><span class="en">Selected work</span></h2>
+<a class="project" href="https://github.com/0xSave-1/media-pipeline-engine">
+<div><h3>Media Pipeline Engine</h3><code>Python · FFmpeg · Docker</code></div>
+<p class="ru">Считает битрейт под лимит файла и проверяет яркость, насыщенность и размер вертикальных роликов.</p>
+<p class="en">Budgets bitrate for a file size limit and checks brightness, saturation and size for vertical video.</p><span class="arrow">↗</span></a>
+<a class="project" href="https://github.com/0xSave-1/net-diagnostics-lab">
+<div><h3>Net Diagnostics Lab</h3><code>Python · DNS · TCP · TLS</code></div>
+<p class="ru">Помогает выяснить, почему сервис отвечает медленно, и проверить срок действия TLS-сертификата.</p>
+<p class="en">Checks DNS resolution, TCP latency and TLS certificate expiry from the command line.</p><span class="arrow">↗</span></a>
+<a class="project" href="https://github.com/0xSave-1/yt-trend-analytics">
+<div><h3>YT Trend Analytics</h3><code>Python · YouTube Data API v3</code></div>
+<p class="ru">Находит ролики, которые быстро набирают просмотры даже на маленьких каналах.</p>
+<p class="en">Finds unusually fast-growing videos on small channels using hourly views and audience size.</p><span class="arrow">↗</span></a>
+</section>
+<section class="split" id="focus"><div>
+<small>Media Pipeline Engine</small>
+<h2 class="ru">Сколько битрейта оставить видео?</h2><h2 class="en">How much bitrate fits?</h2>
+<p class="ru">Задай длительность и размер файла. Калькулятор оставляет 96 кбит/с на звук и ограничивает видео диапазоном 350–2800 кбит/с. Итоговый размер зависит от кодека и контейнера.</p>
+<p class="en">Pick a duration and size. The calculator reserves 96 kbps for audio and clamps video to 350–2800 kbps. Actual size depends on the codec and container.</p>
+</div>
+<div class="panel">
+<label class="row" for="duration"><span class="ru">Длительность</span><span class="en">Duration</span><b id="seconds"></b></label>
+<input id="duration" type="range" min="10" max="300" value="120">
+<label class="row" for="size"><span class="ru">Размер файла</span><span class="en">File size</span><b id="mb"></b></label>
+<input id="size" type="range" min="5" max="50" value="32">
+<output id="result" for="duration size"></output><p id="warning"></p>
+</div></section>
+<section id="log" class="split">
+<div><small>0xSave / CLI</small><h2 class="ru">Моя консоль</h2><h2 class="en">My console</h2>
+<p class="ru">Выбери команду или введи её в терминале.</p><p class="en">Choose a command or type one in the terminal.</p></div>
+<div class="panel"><pre id="answer" aria-live="polite"></pre>
+<form id="terminal"><span>❯</span><input aria-label="Command" autocomplete="off" spellcheck="false" id="cmd" placeholder="help"><button aria-label="Enter">↵</button></form>
+<div class="shortcuts" id="shortcuts"></div></div></section>
+<section id="contact"><small>Instagram / Telegram / Threads</small>
+<h2 style="margin-top:18px"><span class="ru">На связи</span><span class="en">Get in touch</span></h2>
+<div class="actions"><a href="https://www.instagram.com/0xsave/" class="cta">@0xsave ↗</a><a href="https://t.me/OxSave_BOT">Telegram bot ↗</a><a href="https://www.threads.net/@0xsave">Threads ↗</a><a href="https://www.instagram.com/ai.creator.root/">AI Reels ↗</a></div>
+</section>
+</main>
+<footer><a href="#top" class="logo">0xSave ↑</a><a href="https://github.com/0xSave-1?tab=repositories">GitHub ↗</a><button id="copy">@0xsave ⧉</button></footer>
+<script src="studio.js"></script>
+</body></html>
